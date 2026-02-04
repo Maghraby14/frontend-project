@@ -2,7 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 
 // Prepare States
-const items = JSON.parse(localStorage.getItem("cartItems")) || [];
+const items =
+  typeof window !== "undefined"
+    ? JSON.parse(localStorage.getItem("cartItems")) || []
+    : [];
 const totalAmount = items.reduce(
   (acc, curr) => acc + curr.price * curr.quantity,
   0
@@ -41,7 +44,10 @@ const cartSlice = createSlice({
       toast.success("Product Added Successfully");
 
       // Store Localstorage
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("cartItems", JSON.stringify(state.items));
+      }
+
 
       // Call Action
       cartSlice.caseReducers.updateTotalAmount(state);
@@ -55,7 +61,10 @@ const cartSlice = createSlice({
       state.items = state.items.filter((i) => i.id != id);
 
       // Store Localstorage
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("cartItems", JSON.stringify(state.items));
+      }
+
 
       // Call Action
       cartSlice.caseReducers.updateTotalAmount(state);
@@ -75,7 +84,10 @@ const cartSlice = createSlice({
       item.quantity++;
 
       // Store Localstorage
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("cartItems", JSON.stringify(state.items));
+      }
+
 
       // Call Action
       cartSlice.caseReducers.updateTotalAmount(state);
@@ -91,7 +103,9 @@ const cartSlice = createSlice({
       item.quantity--;
 
       // Store Localstorage
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("cartItems", JSON.stringify(state.items));
+      }
 
       // Call Action
       cartSlice.caseReducers.updateTotalAmount(state);
