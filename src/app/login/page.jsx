@@ -53,7 +53,7 @@ export default function page() {
         icon: "🎉",
       });
     } catch (error) {
-      console.log(error);
+      console.log(error.message);
       
     }
   }
